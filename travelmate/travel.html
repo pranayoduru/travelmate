@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TravelMate - Explore India</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #eaf6ff;
+  color: #333;
+  text-align: center;
+  min-height: 100vh;
+}
+
+/* Navbar */
+.topbar {
+  background: rgba(255, 255, 255, 0.8);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 2rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(10px);
+}
+
+.topbar nav a {
+  margin-left: 15px;
+  color: #0072ff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.topbar nav a:hover {
+  color: #ff4081;
+}
+
+.logo {
+  height: 45px;
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Search Bar */
+#searchInput {
+  width: 80%;
+  max-width: 400px;
+  padding: 10px;
+  border: 2px solid #0072ff;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  font-size: 16px;
+  outline: none;
+}
+#searchInput:focus {
+  border-color: #ff4081;
+}
+
+/* Cards */
+.place-card {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  padding: 20px;
+  margin: 20px 0;
+  text-align: left;
+  transition: all 0.3s ease-in-out;
+}
+.place-card:hover {
+  transform: scale(1.02);
+}
+
+/* Month buttons */
+.month-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+.month-buttons span {
+  padding: 8px 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  color: white;
+  cursor: default;
+  transition: transform 0.2s;
+}
+.month-buttons span:hover {
+  transform: scale(1.05);
+}
+
+/* Color variations */
+.button_green { background: #32cd32; } /* Best */
+.button_orange { background: #ff7f50; } /* Moderate */
+.button_bad { background: #999; } /* Bad */
+
+/* Headings */
+h1, h2 { color: #333; }
+h1 { margin-top: 20px; font-size: 28px; }
+h2 { margin-top: 15px; font-size: 22px; }
+
+/* Responsive */
+@media(max-width:900px){
+  .month-buttons { justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <img src="assets/logo.png" class="logo" alt="TravelMate">
+  <h1>TravelMate</h1>
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="sos.html">🚨 SOS</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h1>Explore India - Best Places & Monthly Weather</h1>
+
+  <!-- 🔍 Search -->
+  <input type="text" id="searchInput" placeholder="Search for a place...">
+
+  <!-- Template for places -->
+  <div id="placesList">
+
+    <!-- Example format:
+    <div class="place-card" data-name="Goa">
+      <h2>Goa 🏝️</h2>
+      <p>Short description...</p>
+      <h3>Weather by Month</h3>
+      <div class="month-buttons">
+        <span class="button_green">Jan 🌞</span>
+        <span class="button_orange">Feb 🌤️</span>
+        ...
+      </div>
+    </div>
+    -->
+
+  </div>
+</div>
+
+<footer style="margin-top:50px; padding: 1rem; background: rgba(255,255,255,0.8); border-top:1px solid #ccc;">
+  🌏 Explore the best time to visit your dream destination with <b>TravelMate</b>!
+</footer>
+
+<script>
+const places = [
+  {
+    name: "Goa 🏝️",
+    desc: "Vibrant beaches, nightlife, and seafood paradise.",
+    months: ["🌞","🌞","🌞","🌤️","🌤️","🌧️","🌧️","🌧️","🌧️","🌤️","🌞","🌞"]
+  },
+  {
+    name: "Jaipur 🏰",
+    desc: "Royal forts, palaces, and cultural heritage of Rajasthan.",
+    months: ["🌞","🌞","🌞","🌤️","🌤️","🌧️","🌧️","🌧️","🌤️","🌞","🌞","🌞"]
+  },
+  {
+    name: "Kerala 🌴",
+    desc: "Backwaters, houseboats, and serene nature.",
+    months: ["🌞","🌞","🌤️","🌧️","🌧️","🌧️","🌧️","🌧️","🌤️","🌞","🌞","🌞"]
+  },
+  {
+    name: "Ladakh 🏞️",
+    desc: "Adventure heaven with monasteries and desert mountains.",
+    months: ["🌧️","🌧️","🌤️","🌞","🌞","🌞","🌞","🌞","🌞","🌤️","🌧️","🌧️"]
+  },
+  {
+    name: "Darjeeling 🚞",
+    desc: "Tea gardens, toy train, and Himalayan views.",
+    months: ["🌤️","🌞","🌞","🌤️","🌤️","🌧️","🌧️","🌧️","🌧️","🌤️","🌞","🌞"]
+  },
+  {
+    name: "Delhi 🏛️",
+    desc: "Historic capital city with monuments and street food.",
+    months: ["🌞","🌞","🌞","🌤️","🌤️","🌧️","🌧️","🌧️","🌤️","🌞","🌞","🌞"]
+  },
+  {
+    name: "Shimla 🏔️",
+    desc: "Hill station known for snow and colonial charm.",
+    months: ["🌤️","🌤️","🌞","🌞","🌤️","🌧️","🌧️","🌧️","🌤️","🌞","🌞","🌤️"]
+  },
+  {
+    name: "Rishikesh 🧘‍♂️",
+    desc: "Yoga capital and adventure spot on Ganga river.",
+    months: ["🌞","🌞","🌞","🌤️","🌤️","🌧️","🌧️","🌧️","🌤️","🌞","🌞","🌞"]
+  },
+  {
+    name: "Mumbai 🌇",
+    desc: "City of dreams, Bollywood, and Marine Drive.",
+    months: ["🌞","🌞","🌤️","🌤️","🌤️","🌧️","🌧️","🌧️","🌧️","🌤️","🌞","🌞"]
+  },
+  {
+    name: "Udaipur 💧",
+    desc: "The City of Lakes with royal heritage.",
+    months: ["🌞","🌞","🌞","🌤️","🌤️","🌧️","🌧️","🌧️","🌤️","🌞","🌞","🌞"]
+  },
+  {
+    name: "Ooty 🌸",
+    desc: "Queen of hill stations with tea gardens and lakes.",
+    months: ["🌤️","🌞","🌞","🌤️","🌧️","🌧️","🌧️","🌧️","🌧️","🌤️","🌞","🌞"]
+  },
+  {
+    name: "Coorg 🌿",
+    desc: "Coffee estates and misty hills of Karnataka.",
+    months: ["🌞","🌞","🌤️","🌧️","🌧️","🌧️","🌧️","🌧️","🌤️","🌞","🌞","🌞"]
+  },
+  {
+    name: "Chennai 🏖️",
+    desc: "Coastal city with temples, beaches, and culture.",
+    months: ["🌞","🌞","🌤️","🌧️","🌧️","🌧️","🌧️","🌧️","🌧️","🌧️","🌞","🌞"]
+  },
+  {
+    name: "Hampi 🏚️",
+    desc: "UNESCO heritage ruins and boulder landscapes.",
+    months: ["🌞","🌞","🌞","🌤️","🌤️","🌧️","🌧️","🌧️","🌤️","🌞","🌞","🌞"]
+  },
+  {
+    name: "Rann of Kutch 🐫",
+    desc: "White desert, salt plains, and cultural festivals.",
+    months: ["🌤️","🌞","🌞","🌞","🌤️","🌧️","🌧️","🌧️","🌧️","🌞","🌞","🌤️"]
+  },
+  {
+    name: "Pune 🌤️",
+    desc: "Pleasant city near Lonavala and cultural hub.",
+    months: ["🌞","🌞","🌞","🌤️","🌤️","🌧️","🌧️","🌧️","🌤️","🌞","🌞","🌞"]
+  },
+  {
+    name: "Sikkim 🏔️",
+    desc: "Mountains, monasteries, and stunning landscapes.",
+    months: ["🌤️","🌞","🌞","🌞","🌤️","🌧️","🌧️","🌧️","🌧️","🌤️","🌞","🌞"]
+  },
+  {
+    name: "Varanasi 🛶",
+    desc: "Ancient city of ghats and spirituality.",
+    months: ["🌞","🌞","🌞","🌤️","🌤️","🌧️","🌧️","🌧️","🌤️","🌞","🌞","🌞"]
+  },
+  {
+    name: "Andaman & Nicobar Islands 🐠",
+    desc: "Pristine beaches and coral reefs.",
+    months: ["🌞","🌞","🌞","🌞","🌤️","🌧️","🌧️","🌧️","🌧️","🌤️","🌞","🌞"]
+  },
+  {
+    name: "Shillong 🌧️",
+    desc: "Scotland of the East with waterfalls and hills.",
+    months: ["🌤️","🌞","🌞","🌤️","🌧️","🌧️","🌧️","🌧️","🌧️","🌤️","🌞","🌞"]
+  }
+];
+
+// Render places
+const placesList = document.getElementById("placesList");
+places.forEach(place => {
+  const div = document.createElement("div");
+  div.className = "place-card";
+  div.dataset.name = place.name.toLowerCase();
+  div.innerHTML = `
+    <h2>${place.name}</h2>
+    <p>${place.desc}</p>
+    <h3>Weather by Month</h3>
+    <div class="month-buttons">
+      ${place.months.map((emoji, i) => {
+        const monthNames = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+        let cls = "button_bad";
+        if(emoji === "🌞") cls = "button_green";
+        else if(emoji === "🌤️") cls = "button_orange";
+        return `<span class="${cls}">${monthNames[i]} ${emoji}</span>`;
+      }).join('')}
+    </div>
+  `;
+  placesList.appendChild(div);
+});
+
+// Search Function
+document.getElementById("searchInput").addEventListener("input", function() {
+  const val = this.value.toLowerCase();
+  document.querySelectorAll(".place-card").forEach(card => {
+    card.style.display = card.dataset.name.includes(val) ? "block" : "none";
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TravelMate - Home</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #eaf6ff;
+  color: #333;
+  text-align: center;
+  min-height: 100vh;
+}
+
+/* Navbar */
+.topbar {
+  background: rgba(255, 255, 255, 0.8);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 2rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(10px);
+}
+
+.topbar nav a {
+  margin-left: 15px;
+  color: #0072ff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.topbar nav a:hover {
+  color: #ff4081;
+}
+
+.logo {
+  height: 45px;
+}
+
+/* Search + Weather */
+#search-section {
+  margin: 20px 0;
+}
+
+input {
+  padding: 10px;
+  width: 220px;
+  border-radius: 8px;
+  border: 1px solid #aaa;
+}
+
+button {
+  background: #0072ff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:hover {
+  background: #005ecb;
+}
+
+#weather-info img {
+  width: 100px;
+  height: 100px;
+}
+
+#weather-info p {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* 7-day forecast grid */
+#forecast-section {
+  margin-top: 40px;
+}
+
+#forecast {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 20px;
+  justify-items: center;
+  margin: 20px;
+}
+
+.forecast-day {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  width: 120px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+.forecast-day:hover {
+  transform: translateY(-5px);
+}
+
+.forecast-day img {
+  width: 60px;
+  height: 60px;
+}
+
+.forecast-day h4 {
+  margin: 10px 0 5px;
+  font-size: 16px;
+  color: #0072ff;
+}
+
+.forecast-day p {
+  margin: 2px 0;
+  font-size: 14px;
+}
+
+/* Map */
+#map {
+  height: 300px;
+  width: 90%;
+  margin: 1rem auto;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+/* Footer */
+footer {
+  background: rgba(255,255,255,0.8);
+  padding: 1rem;
+  font-weight: 500;
+  margin-top: 2rem;
+  border-top: 1px solid #ccc;
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <img src="assets/logo.png" class="logo" alt="TravelMate">
+  <h1>TravelMate</h1>
+  <nav>
+    <a href="travel.html">🌍 Travel Suggestions</a>
+    <a href="sos.html">🚨 SOS</a>
+  </nav>
+</header>
+
+<main>
+  <!-- Search and weather section -->
+  <section id="search-section">
+    <input type="text" id="cityInput" placeholder="Enter city name...">
+    <button onclick="getWeather()">Search</button>
+  </section>
+
+  <section id="weather-section">
+    <h2 id="city-name">chennai</h2>
+    <div id="weather-info">
+      <img id="weather-icon" src="assets/animations/sunny.gif" alt="Weather">
+      <p id="temp">30°C</p>
+      <p id="description">Sunny</p>
+    </div>
+  </section>
+
+  <section id="forecast-section">
+    <h3>7-Day Forecast</h3>
+    <div id="forecast">
+      <!-- Example boxes (will be replaced dynamically in script.js) -->
+      <div class="forecast-day">
+        <h4>Mon</h4>
+        <img src="assets/animations/sunny.gif" alt="Sunny">
+        <p>32°C</p>
+        <p>☀️ Sunny</p>
+      </div>
+      <div class="forecast-day">
+        <h4>Tue</h4>
+        <img src="assets/animations/cloudy.gif" alt="Cloudy">
+        <p>30°C</p>
+        <p>🌤️ Cloudy</p>
+      </div>
+      <div class="forecast-day">
+        <h4>Wed</h4>
+        <img src="assets/animations/rainy.gif" alt="Rainy">
+        <p>27°C</p>
+        <p>🌧️ Rainy</p>
+      </div>
+      <div class="forecast-day">
+        <h4>Thu</h4>
+        <img src="assets/animations/sunny.gif" alt="Sunny">
+        <p>31°C</p>
+        <p>☀️ Sunny</p>
+      </div>
+      <div class="forecast-day">
+        <h4>Fri</h4>
+        <img src="assets/animations/thunder.gif" alt="Storm">
+        <p>28°C</p>
+        <p>⛈️ Stormy</p>
+      </div>
+      <div class="forecast-day">
+        <h4>Sat</h4>
+        <img src="assets/animations/sunny.gif" alt="Sunny">
+        <p>33°C</p>
+        <p>☀️ Sunny</p>
+      </div>
+      <div class="forecast-day">
+        <h4>Sun</h4>
+        <img src="assets/animations/cloudy.gif" alt="Cloudy">
+        <p>30°C</p>
+        <p>🌤️ Cloudy</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="map-section">
+    <h3>Live Weather Map</h3>
+    <div id="map"></div>
+  </section>
+</main>
+
+<footer>
+  🌏 Explore the best time to visit your dream destination with <b>TravelMate</b>!
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

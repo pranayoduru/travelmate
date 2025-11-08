@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TravelMate - Emergency SOS</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<style>
+  .sos-container {
+    margin-top: 50px;
+  }
+  .sos-btn, .quick-call-btn {
+    background: red;
+    color: white;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 10px;
+    padding: 15px 40px;
+    cursor: pointer;
+    margin: 10px;
+    animation: pulse 1.5s infinite;
+  }
+  .quick-call-btn {
+    background: #0072ff;
+    animation: none;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 10px red; }
+    50% { box-shadow: 0 0 25px red; }
+    100% { box-shadow: 0 0 10px red; }
+  }
+  .flash {
+    animation: flash 0.2s infinite alternate;
+  }
+  @keyframes flash {
+    from { background-color: red; }
+    to { background-color: white; }
+  }
+  #countdown {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-top: 10px;
+    color: red;
+  }
+  #sos-map {
+    height: 300px;
+    width: 90%;
+    margin: 20px auto;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  }
+  .flash-screen {
+    position: fixed;
+    top:0; left:0; width:100%; height:100%;
+    background: red;
+    opacity: 0.6;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 3rem;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <img src="assets/logo.png" alt="TravelMate" class="logo">
+  <h1>TravelMate</h1>
+  <nav>
+    <a href="travel.html">🌍 Travel Suggestions</a>
+    <a href="index.html">🏠 Home</a>
+  </nav>
+</header>
+
+<section class="sos-container">
+  <h2>🚨 Emergency SOS</h2>
+  <p>If you’re in danger, use the buttons below for quick help.</p>
+
+  <button class="sos-btn" onclick="startSOS()">Send SOS Alert</button>
+  <p id="countdown"></p>
+
+  <div>
+    <button class="quick-call-btn" onclick="window.location='tel:100'">📞 Police</button>
+    <button class="quick-call-btn" onclick="window.location='tel:102'">🚑 Ambulance</button>
+    <button class="quick-call-btn" onclick="window.location='tel:108'">📞 Emergency Contact</button>
+  </div>
+
+  <div id="sos-map"></div>
+
+  <audio id="alarm" src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg"></audio>
+</section>
+
+<footer><p>Stay safe — TravelMate Emergency Assistant</p></footer>
+
+<script>
+let sosMap;
+let sosMarker;
+
+// Initialize map with default view
+function initMap(lat = 20, lon = 77) {
+  sosMap = L.map('sos-map').setView([lat, lon], 5);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap'
+  }).addTo(sosMap);
+}
+
+// Show flash screen overlay
+function showFlashScreen() {
+  const div = document.createElement('div');
+  div.className = 'flash-screen';
+  div.innerText = "🚨 SOS 🚨";
+  document.body.appendChild(div);
+  setTimeout(() => div.remove(), 5000); // remove after 5s
+}
+
+// Start SOS countdown
+function startSOS() {
+  let timeLeft = 5;
+  const countdown = document.getElementById('countdown');
+  countdown.innerText = `SOS will send in ${timeLeft}s`;
+
+  const timer = setInterval(() => {
+    timeLeft--;
+    countdown.innerText = `SOS will send in ${timeLeft}s`;
+
+    if(timeLeft === 0) {
+      clearInterval(timer);
+      countdown.innerText = "";
+      triggerSOS();
+    }
+  }, 1000);
+}
+
+// Trigger SOS alert
+function triggerSOS() {
+  document.body.classList.add('flash');
+  const alarm = document.getElementById('alarm');
+  alarm.play();
+
+  if(navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(async pos => {
+      const { latitude, longitude } = pos.coords;
+      alert("🚨 SOS Sent! Help is on the way.");
+
+      try {
+        const res = await fetch("/api/sos", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: "User",
+            latitude,
+            longitude,
+            message: "Emergency SOS alert!"
+          })
+        });
+        const data = await res.json();
+        console.log("SOS logged on server:", data);
+      } catch(err) {
+        console.error("Error sending SOS to server:", err);
+      }
+    });
+  } else {
+    alert("⚠️ Location not supported on this device.");
+  }
+}
